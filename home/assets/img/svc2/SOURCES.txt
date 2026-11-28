@@ -1,0 +1,9 @@
+Service card photos (cropped to 4:3, light grade, WebP).
+Pexels licence (free for commercial use, no attribution required): https://www.pexels.com/license/
+home-visit.webp   https://www.pexels.com/photo/7551627/
+counselling.webp  https://www.pexels.com/photo/6255599/
+dietitian.webp    https://www.pexels.com/photo/15319021/
+speech.webp       https://www.pexels.com/photo/7156130/
+prosthesis.webp   https://www.pexels.com/photo/6111588/
+cupping.webp      https://www.pexels.com/photo/8312830/
+sis.webp          Arogyati's own photo of its Super Inductive System (from home/assets/img/sis-800.webp)

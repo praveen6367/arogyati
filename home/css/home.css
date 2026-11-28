@@ -2283,3 +2283,13 @@ body.az-home{background:transparent!important}
 .az-menu nav a.az-menu__sub{font-size:clamp(1.3rem,5.5vw,2rem);font-weight:500;letter-spacing:-.03em;padding-left:1.1em;opacity:.7;margin:-.1em 0 .25em}
 /* phones held sideways: the floating Call / WhatsApp / Book dock stays compact and centred */
 @media (max-height:560px) and (min-width:600px) and (orientation:landscape){.az-dock{left:calc(50% - 230px);right:calc(50% - 230px);padding:4px}}
+/* brand gradient patches on the light sections (green, blue and the logo's olive, soft and large), mirrored on alternate sections.
+   Pinned sections carry them on the pinned layer so they stay put while the section scrolls. */
+:root{--pt-g:rgba(79,138,63,.24);--pt-b:rgba(64,108,180,.22);--pt-o:rgba(125,142,57,.18)}
+.bk,.svx,.mchs,.hfs,.tx,.rlx,.st,.cx,.mp,.wy,.ap,.hv,.pn,.hp3__pin,.avm__pin{
+  background-image:radial-gradient(44% 40% at 2% 6%,var(--pt-g),rgba(79,138,63,0) 72%),radial-gradient(40% 46% at 100% 40%,var(--pt-b),rgba(64,108,180,0) 72%),radial-gradient(48% 38% at 28% 104%,var(--pt-o),rgba(125,142,57,0) 72%)!important;
+  background-repeat:no-repeat!important}
+main > section:nth-of-type(even):is(.bk,.svx,.mchs,.hfs,.tx,.rlx,.st,.cx,.mp,.wy,.ap,.hv,.pn){
+  background-image:radial-gradient(42% 40% at 100% 4%,var(--pt-b),rgba(64,108,180,0) 72%),radial-gradient(44% 46% at 0% 52%,var(--pt-g),rgba(79,138,63,0) 72%),radial-gradient(46% 36% at 74% 104%,var(--pt-o),rgba(125,142,57,0) 72%)!important}
+.hp3__pin{background-image:radial-gradient(40% 46% at 0% 20%,var(--pt-g),rgba(79,138,63,0) 72%),radial-gradient(40% 50% at 100% 70%,var(--pt-b),rgba(64,108,180,0) 72%)!important}
+.bk,.svx,.mchs,.hfs,.tx,.cx,.mp,.wy,.ap,.hv,.pn{background-color:#F7F9FB}

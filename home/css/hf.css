@@ -379,3 +379,16 @@
 .bk-svc[hidden]{display:none!important}
 .bk-svc b{font-weight:500;color:#14201A}
 .az-home .bk-svc button{all:unset;margin-left:auto;font-size:.8rem;color:#4F8A3F;cursor:pointer;border-bottom:1px solid currentColor}
+/* services carousel: clean white cards (the photo inset, dark type, a green call to action) */
+.hfs-g{color:#14201A;background:#fff;-webkit-backdrop-filter:none;backdrop-filter:none;border:0;box-shadow:0 1px 2px rgba(16,40,24,.06),0 28px 56px -32px rgba(10,30,20,.55);transition:box-shadow .5s cubic-bezier(.16,1,.3,1),opacity 1s,transform 1.2s cubic-bezier(.16,1,.3,1)}
+.hfs-g::before{display:none}
+.hfs-g:hover{background:#fff;box-shadow:0 1px 2px rgba(16,40,24,.06),0 40px 70px -32px rgba(10,30,20,.6)}
+.hfs.is-live .hfs-g{transition:box-shadow .5s cubic-bezier(.16,1,.3,1)}
+.hfs-g__media{box-shadow:none;border-radius:20px;background:#E8EEF2}
+.hfs-g__body{padding:18px 10px 6px}
+.hfs-g__n{color:#4F8A3F}.hfs-g__n i{color:#A2AAA5}
+.az-home .hfs-g h3{color:#14201A}
+.hfs-g p{color:#5E6963}
+.az-home .hfs-g__more{color:#14201A;border-top:1px solid rgba(20,32,26,.09);font-size:.8rem;font-weight:500;letter-spacing:0}
+.hfs-g__more span{width:34px;height:34px;background:#EEF4EC;color:#4F8A3F}
+.hfs-g:hover .hfs-g__more span{background:#4F8A3F;color:#fff;transform:rotate(45deg)}
