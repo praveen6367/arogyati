@@ -2283,13 +2283,20 @@ body.az-home{background:transparent!important}
 .az-menu nav a.az-menu__sub{font-size:clamp(1.3rem,5.5vw,2rem);font-weight:500;letter-spacing:-.03em;padding-left:1.1em;opacity:.7;margin:-.1em 0 .25em}
 /* phones held sideways: the floating Call / WhatsApp / Book dock stays compact and centred */
 @media (max-height:560px) and (min-width:600px) and (orientation:landscape){.az-dock{left:calc(50% - 230px);right:calc(50% - 230px);padding:4px}}
-/* brand gradient patches on the light sections (green, blue and the logo's olive, soft and large), mirrored on alternate sections.
-   Pinned sections carry them on the pinned layer so they stay put while the section scrolls. */
-:root{--pt-g:rgba(79,138,63,.24);--pt-b:rgba(64,108,180,.22);--pt-o:rgba(125,142,57,.18)}
-.bk,.svx,.mchs,.hfs,.tx,.rlx,.st,.cx,.mp,.wy,.ap,.hv,.pn,.hp3__pin,.avm__pin{
-  background-image:radial-gradient(44% 40% at 2% 6%,var(--pt-g),rgba(79,138,63,0) 72%),radial-gradient(40% 46% at 100% 40%,var(--pt-b),rgba(64,108,180,0) 72%),radial-gradient(48% 38% at 28% 104%,var(--pt-o),rgba(125,142,57,0) 72%)!important;
-  background-repeat:no-repeat!important}
-main > section:nth-of-type(even):is(.bk,.svx,.mchs,.hfs,.tx,.rlx,.st,.cx,.mp,.wy,.ap,.hv,.pn){
-  background-image:radial-gradient(42% 40% at 100% 4%,var(--pt-b),rgba(64,108,180,0) 72%),radial-gradient(44% 46% at 0% 52%,var(--pt-g),rgba(79,138,63,0) 72%),radial-gradient(46% 36% at 74% 104%,var(--pt-o),rgba(125,142,57,0) 72%)!important}
-.hp3__pin{background-image:radial-gradient(40% 46% at 0% 20%,var(--pt-g),rgba(79,138,63,0) 72%),radial-gradient(40% 50% at 100% 70%,var(--pt-b),rgba(64,108,180,0) 72%)!important}
-.bk,.svx,.mchs,.hfs,.tx,.cx,.mp,.wy,.ap,.hv,.pn{background-color:#F7F9FB}
+/* brand mesh gradients on every light section: bright blooms of the brand green, blue, sky and the logo's olive over a fresh tinted base
+   (never flat white), finished with a fine grain. Two compositions alternate; pinned sections carry it on the pinned layer.
+   (:not(#mg) lifts these above the older rules that force sections transparent.) */
+:root{
+  --mg-base:linear-gradient(160deg,#EEF7EA 0%,#F5F8FC 45%,#EAF1FB 100%);
+  --mg-grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .08 0 0 0 0 .14 0 0 0 0 .1 0 0 0 .35 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E");
+  --mg-a:radial-gradient(44% 56% at 4% 8%,rgba(122,186,96,.5),rgba(122,186,96,0) 70%),radial-gradient(38% 50% at 96% 14%,rgba(92,142,222,.42),rgba(92,142,222,0) 70%),radial-gradient(36% 44% at 58% 54%,rgba(178,214,250,.5),rgba(178,214,250,0) 70%),radial-gradient(46% 46% at 16% 100%,rgba(176,196,96,.42),rgba(176,196,96,0) 72%),radial-gradient(40% 46% at 98% 98%,rgba(122,186,96,.36),rgba(122,186,96,0) 70%);
+  --mg-b:radial-gradient(42% 54% at 98% 6%,rgba(122,186,96,.48),rgba(122,186,96,0) 70%),radial-gradient(42% 52% at 0% 42%,rgba(92,142,222,.4),rgba(92,142,222,0) 70%),radial-gradient(36% 42% at 44% 16%,rgba(206,232,176,.55),rgba(206,232,176,0) 70%),radial-gradient(44% 48% at 84% 94%,rgba(92,142,222,.36),rgba(92,142,222,0) 72%),radial-gradient(42% 42% at 12% 100%,rgba(176,196,96,.38),rgba(176,196,96,0) 70%);
+}
+main > section.bk:not(#mg),main > section.svx:not(#mg),main > section.mchs:not(#mg),main > section.hfs:not(#mg),main > section.tx:not(#mg),main > section.rlx:not(#mg),main > section.st:not(#mg),main > section.cx:not(#mg),main > section.mp:not(#mg),main > section.wy:not(#mg),main > section.ap:not(#mg),main > section.hv:not(#mg),main > section.pn:not(#mg),main > section.ph:not(#mg),.hp3__pin:not(#mg),.avm__pin:not(#mg){
+  background-color:#F1F6F4!important;
+  background-image:var(--mg-grain),var(--mg-a),var(--mg-base)!important;
+  background-repeat:repeat,no-repeat,no-repeat,no-repeat,no-repeat,no-repeat,no-repeat!important;
+  background-size:220px 220px,100% 100%,100% 100%,100% 100%,100% 100%,100% 100%,100% 100%!important;background-position:0 0!important}
+main > section:nth-of-type(even).bk:not(#mg),main > section:nth-of-type(even).svx:not(#mg),main > section:nth-of-type(even).mchs:not(#mg),main > section:nth-of-type(even).hfs:not(#mg),main > section:nth-of-type(even).tx:not(#mg),main > section:nth-of-type(even).rlx:not(#mg),main > section:nth-of-type(even).st:not(#mg),main > section:nth-of-type(even).cx:not(#mg),main > section:nth-of-type(even).mp:not(#mg),main > section:nth-of-type(even).wy:not(#mg),main > section:nth-of-type(even).ap:not(#mg),main > section:nth-of-type(even).hv:not(#mg),main > section:nth-of-type(even).pn:not(#mg),.hp3__pin:not(#mg){background-image:var(--mg-grain),var(--mg-b),var(--mg-base)!important}
+/* white cards and panels read crisply on the tinted ground */
+.bk-card,.svx-card:not(.svx-card--cta),.mch,.tmf,.hfs-g{box-shadow:0 1px 2px rgba(16,40,24,.06),0 30px 60px -34px rgba(16,40,30,.42)!important}
