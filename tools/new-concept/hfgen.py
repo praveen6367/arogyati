@@ -105,7 +105,7 @@ txcards = ''.join(
   for k, (n, v, u, d, d2, y) in enumerate(MACH))
 txticks = ''.join(f'<i data-k="{k}"{" class=\"is-on\"" if k == 0 else ""}></i>' for k in range(TXN))
 TX = (f'<section class="mdx" id="technology" aria-label="Advanced modalities" style="--n:{TXN}"><div class="mdx__pin">'
-  '<div class="mdx__bg" aria-hidden="true" data-head="light"><video muted loop playsinline preload="none" poster="/home/assets/video/tx-bg.jpg" data-src="/home/assets/video/tx-bg.mp4"></video></div>'
+  '<div class="mdx__bg" aria-hidden="true" data-head="light"><video muted loop playsinline preload="none" poster="/home/assets/video/tx-bg2.jpg" data-src="/home/assets/video/tx-bg2.mp4"></video></div>'
   '<div class="az-wrap mdx__grid">'
   '<div class="mdx__copy"><h2 class="mdx__h2">Advanced <em>modalities.</em></h2>'
   f'<div class="mdx__items">{txcopy}</div>'
