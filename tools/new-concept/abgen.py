@@ -58,17 +58,31 @@ VM = ('<section class="avm" id="vision" aria-label="Vision and mission"><div cla
 TXH = sec(home, 'tx')
 head = re.search(r'<div class="tx__head">.*?</div>\s*</div>\s*</div>', TXH, re.S).group(0)
 rows = re.findall(r'<li class="tx-row".*?</li>', TXH, re.S)
-def card(r):
+FDR = [
+  dict(chip='28 years in practice', role='Physiotherapist, osteopathy &amp; manual therapy', tl=[
+    ('1997', 'Graduated in physiotherapy', 'Government Medical College, Nagpur'),
+    ('11 years', 'Physiotherapist with the Rotary Club', ''),
+    ('Own clinic', 'Opened the Institute of Physiotherapy and Rehabilitation', 'Shahupuri, Kolhapur, going strong till now'),
+    ('2022', 'Fellowship in Osteopathy and Manipulative Therapy (FOMT)', 'and a Diploma in Osteopathy, Ontario University, Canada'),
+  ]),
+  dict(chip='MPT, Neurological Science', role='Neuro physiotherapist', tl=[
+    ('2021', 'Bachelor of Physiotherapy', 'Acharya Institute of Physiotherapy, Rajiv Gandhi University, Bangalore'),
+    ('2023', 'Master of Physiotherapy, Neurological Science', 'Goutam College of Physiotherapy, Rajiv Gandhi University, Bangalore'),
+    ('Workshops', 'FIMT (Federation of Indian Manual Therapy) and Matrix Rhythm Therapy', ''),
+    ('1.5 years', 'Clinical experience', ''),
+  ]),
+]
+def card(r, k):
     name = re.search(r'tx-row__n"><span>([^<]*)', r).group(1)
-    role = re.search(r'data-role="([^"]*)"', r).group(1)
     img = re.search(r'data-img="([^"]*)"', r).group(1)
-    stat, unit = re.search(r'data-stat="([^"]*)"', r).group(1), re.search(r'data-unit="([^"]*)"', r).group(1)
-    bio = re.search(r'<div class="tx-row__bio"><div>(.*?)</div></div>', r, re.S).group(1)
-    return (f'<article class="tmf"><figure class="tmf__ph"><img src="{img}" alt="{name}" width="600" height="750" loading="lazy" decoding="async"></figure>'
-            f'<div class="tmf__body"><p class="tmf__stat"><b>{stat}</b><span>{unit}</span></p><h3 class="tmf__n">{name}</h3><p class="tmf__r">{role}</p>'
-            f'<div class="tmf__bio">{bio}</div><button type="button" class="tmf__more" aria-expanded="false">Read full bio</button></div></article>')
+    f = FDR[k]
+    tl = ''.join(f'<li><b>{y}</b><span>{t}' + (f'<small>{s}</small>' if s else '') + '</span></li>' for y, t, s in f['tl'])
+    return (f'<article class="fdr-card"><figure class="fdr-card__ph"><img src="{img}" alt="{name}" width="600" height="750" loading="lazy" decoding="async">'
+            f'<span class="fdr-card__chip"><i aria-hidden="true"></i>{f["chip"]}</span>'
+            f'<figcaption class="fdr-card__cap"><h3 class="fdr-card__n">{name}</h3><p class="fdr-card__r">{f["role"]}</p></figcaption></figure>'
+            f'<ol class="fdr-card__tl">{tl}</ol></article>')
 TEAM = ('<section class="tx abt" id="team"><div class="az-wrap">' + head +
-        '<div class="tmf__grid">' + card(rows[0]) + card(rows[1]) + '</div>'
+        '<div class="fdr">' + card(rows[0], 0) + card(rows[1], 1) + '</div>'
         '<ol class="tx__list">' + ''.join(rows[2:]) + '</ol></div></section>')
 
 MDX = sec(hfinal, 'mdx')
@@ -96,10 +110,10 @@ MAIN = '\n'.join([STORY, UNITS, WY, VM, TEAM, MDX, HX2, ST, CX, PN])
 h = src
 a = h.index('<main id="main" class="pg pg--about">'); a = h.index('>', a) + 1; b = h.index('</main>', a)
 h = h[:a] + '\n' + MAIN + '\n' + h[b:]
-h = re.sub(r'<link rel="stylesheet" href="/home/css/pages\.css\?v=\d+">', lambda m: m.group(0) + '\n<link rel="stylesheet" href="/home/css/hf.css?v=36">\n<link rel="stylesheet" href="/home/css/about.css?v=9">', h, count=1)
+h = re.sub(r'<link rel="stylesheet" href="/home/css/pages\.css\?v=\d+">', lambda m: m.group(0) + '\n<link rel="stylesheet" href="/home/css/hf.css?v=36">\n<link rel="stylesheet" href="/home/css/about.css?v=9">\n<link rel="stylesheet" href="/home/css/fdr.css?v=1">', h, count=1)
 h = re.sub(r'/home/js/home\.js\?v=\d+', '/home/js/home.js?v=84', h)
 h = re.sub(r'/home/css/home\.css\?v=\d+', '/home/css/home.css?v=143', h)
-h = re.sub(r'(<script src="/home/js/pages\.js\?v=\d+" defer></script>)', r'\1\n<script src="/home/js/mdx.js?v=2" defer></script>\n<script src="/home/js/ab-vm.js?v=3" defer></script>\n<script src="/home/js/ab-units.js?v=1" defer></script>\n<script type="module" src="/home/js/ab-story.js?v=5"></script>', h, count=1)
+h = re.sub(r'(<script src="/home/js/pages\.js\?v=\d+" defer></script>)', r'\1\n<script src="/home/js/mdx.js?v=2" defer></script>\n<script src="/home/js/ab-vm.js?v=3" defer></script>\n<script src="/home/js/ab-units.js?v=1" defer></script>\n<script src="/home/js/fdr.js?v=1" defer></script>\n<script type="module" src="/home/js/ab-story.js?v=5"></script>', h, count=1)
 assert 'ab-story.js' in h and 'about.css' in h and 'class="abs"' in h and 'class="mdx"' in h and 'az-foot' in h
 io.open(R + 'about/index.html', 'w', encoding='utf8').write(h)
 print('ok', len(h), 'team rows', len(rows))
