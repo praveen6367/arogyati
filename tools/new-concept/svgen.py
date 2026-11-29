@@ -57,7 +57,7 @@ PH = PH.replace('href="/home/contact/"', 'href="#contact"')
 PH = PH.replace('Our Services, <em>for faster recovery of patients.</em>', 'Our services, for faster <em>recovery of patients.</em>').replace('Physiotherapy Services For Hospitalized &amp; Bedridden Patients At Home — with Speech Therapy, Nutritionist, Prosthesis &amp; Orthosis and Psychological Counselling.', 'Physiotherapy for hospitalised and bedridden patients at home, with speech therapy, a nutritionist, prosthesis &amp; orthosis and psychological counselling.')
 assert 'recovery of patients.</em>' in PH
 TICK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.2 4.2L19 7"/></svg>'
-CLOCK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></svg>'
+CLOCK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 12l3.2 2"/><path class="petx__hand" d="M12 12V6.5"/></svg>'
 PET_ARROW = '<svg class="az-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>'
 PET_WA = 'https://wa.me/919420294219?text=' + 'Hello%20Arogyati%2C%20I%20would%20like%20to%20know%20about%20pet%20physiotherapy.'
 PET = ('<section class="petx" id="pet-physiotherapy" aria-label="Pet physiotherapy"><div class="az-wrap petx__grid">'
@@ -80,9 +80,9 @@ MAIN = '\n'.join([PH, SVX, HV, AP, TEAM, RLX, PET, BK, PN])
 h = src
 a = h.index('<main id="main" class="pg pg--services">'); a = h.index('>', a) + 1; b = h.index('</main>', a)
 h = h[:a] + '\n' + MAIN + '\n' + h[b:]
-h = re.sub(r'<link rel="stylesheet" href="/home/css/pages\.css\?v=\d+">', lambda m: m.group(0) + '\n<link rel="stylesheet" href="/home/css/hf.css?v=36">\n<link rel="stylesheet" href="/home/css/about.css?v=3">\n<link rel="stylesheet" href="/home/css/services.css?v=9">\n<link rel="stylesheet" href="/home/css/pet.css?v=2">', h, count=1)
+h = re.sub(r'<link rel="stylesheet" href="/home/css/pages\.css\?v=\d+">', lambda m: m.group(0) + '\n<link rel="stylesheet" href="/home/css/hf.css?v=36">\n<link rel="stylesheet" href="/home/css/about.css?v=3">\n<link rel="stylesheet" href="/home/css/services.css?v=9">\n<link rel="stylesheet" href="/home/css/pet.css?v=3">', h, count=1)
 h = re.sub(r'/home/js/home\.js\?v=\d+', '/home/js/home.js?v=84', h)
-h = re.sub(r'(<script src="/home/js/pages\.js\?v=\d+" defer></script>)', r'\1\n<script src="/home/js/bk.js?v=2" defer></script>\n<script src="/home/js/svx.js?v=2" defer></script>\n<script src="/home/js/petx.js?v=1" defer></script>', h, count=1)
+h = re.sub(r'(<script src="/home/js/pages\.js\?v=\d+" defer></script>)', r'\1\n<script src="/home/js/bk.js?v=2" defer></script>\n<script src="/home/js/svx.js?v=2" defer></script>\n<script src="/home/js/petx.js?v=2" defer></script>', h, count=1)
 assert 'class="svx"' in h and 'class="rlx"' in h and 'class="bk"' in h and 'tx abt' in h and 'az-foot' in h
 io.open(R + 'services/index.html', 'w', encoding='utf8').write(h)
 print('ok', len(h), 'reels', len(REELS))

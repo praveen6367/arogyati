@@ -43,3 +43,15 @@
 .az-home .petx__p{margin-top:1.4rem}
 /* sitting right above the booking calendar, the two sections share one breath of space instead of two */
 .petx:has(+ .bk){padding-bottom:clamp(1.5rem,3vw,3rem)}
+/* motion details: word masks for the heading, self-drawing ticks, a ticking clock hand, a breathing tag dot and a light sweep on the CTA */
+.petx__w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em;margin-bottom:-.08em}
+.petx__w>span{display:inline-block;transform-origin:0 100%}
+.petx__list path{stroke-dasharray:22}
+.petx__hand{transform-box:view-box;transform-origin:12px 12px;animation:petxHand 8s linear infinite}
+@keyframes petxHand{to{transform:rotate(360deg)}}
+.petx__tag i{animation:petxDot 2.4s ease-in-out infinite}
+@keyframes petxDot{0%,100%{box-shadow:0 0 0 4px rgba(79,138,63,.18)}50%{box-shadow:0 0 0 8px rgba(79,138,63,.05)}}
+.petx__btn::after{content:"";position:absolute;top:0;bottom:0;left:-40%;width:30%;z-index:-1;background:linear-gradient(100deg,transparent,rgba(255,255,255,.22),transparent);transform:skewX(-18deg);animation:petxShine 4.5s cubic-bezier(.4,0,.2,1) infinite}
+@keyframes petxShine{0%,62%{left:-40%}100%{left:130%}}
+.petx__ph{transform-style:preserve-3d;will-change:transform}
+@media (prefers-reduced-motion: reduce){.petx__hand,.petx__tag i,.petx__btn::after{animation:none}}
