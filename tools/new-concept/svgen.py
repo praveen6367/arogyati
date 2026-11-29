@@ -56,14 +56,33 @@ PH, HV, AP, PN = sec(src, 'ph'), sec(src, 'hv'), sec(src, 'ap'), sec(src, 'pn')
 PH = PH.replace('href="/home/contact/"', 'href="#contact"')
 PH = PH.replace('Our Services, <em>for faster recovery of patients.</em>', 'Our services, for faster <em>recovery of patients.</em>').replace('Physiotherapy Services For Hospitalized &amp; Bedridden Patients At Home — with Speech Therapy, Nutritionist, Prosthesis &amp; Orthosis and Psychological Counselling.', 'Physiotherapy for hospitalised and bedridden patients at home, with speech therapy, a nutritionist, prosthesis &amp; orthosis and psychological counselling.')
 assert 'recovery of patients.</em>' in PH
-MAIN = '\n'.join([PH, SVX, HV, AP, TEAM, RLX, BK, PN])
+TICK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.2 4.2L19 7"/></svg>'
+CLOCK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></svg>'
+PET_ARROW = '<svg class="az-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>'
+PET_WA = 'https://wa.me/919420294219?text=' + 'Hello%20Arogyati%2C%20I%20would%20like%20to%20know%20about%20pet%20physiotherapy.'
+PET = ('<section class="petx" id="pet-physiotherapy" aria-label="Pet physiotherapy"><div class="az-wrap petx__grid">'
+  '<div class="petx__media">'
+  '<figure class="petx__ph petx__ph--a"><img src="/home/assets/img/pet/massage.webp" alt="A physiotherapist gently working on a German Shepherd lying on its side" width="1400" height="933" loading="lazy" decoding="async"></figure>'
+  '<figure class="petx__ph petx__ph--b"><img src="/home/assets/img/pet/paw.webp" alt="Gloved hands examining a dog\'s paw" width="1400" height="933" loading="lazy" decoding="async"></figure>'
+  '<figure class="petx__ph petx__ph--c"><img src="/home/assets/img/pet/hydro.webp" alt="A dog exercising in a pool with its handler" width="1400" height="933" loading="lazy" decoding="async"></figure>'
+  '<span class="petx__tag"><i aria-hidden="true"></i>For dogs &amp; cats</span>'
+  '</div>'
+  '<div class="petx__copy">'
+  '<h2 class="petx__h2">Pet <em>physiotherapy.</em></h2>'
+  '<p class="petx__p">The same care we give people, for the animals who live with them. Gentle hands-on therapy and guided exercise help pets recover after surgery or injury, and keep older pets moving comfortably.</p>'
+  '<ul class="petx__list"><li>' + TICK + 'After surgery or injury</li><li>' + TICK + 'Joint pain and stiffness</li><li>' + TICK + 'Senior pet mobility</li><li>' + TICK + 'Strength and balance</li></ul>'
+  '<div class="petx__time">' + CLOCK + '<div><b>By appointment</b><span>Monday to Saturday · call ahead to book a slot</span></div></div>'
+  '<div class="petx__cta"><a class="petx__btn" href="#contact" data-service="Pet Physiotherapy">Book a pet session<b>' + PET_ARROW + '</b></a>'
+  '<a class="petx__wa" href="' + PET_WA + '" target="_blank" rel="noopener">Ask on WhatsApp</a></div>'
+  '</div></div></section>')
+MAIN = '\n'.join([PH, SVX, HV, AP, TEAM, RLX, PET, BK, PN])
 
 h = src
 a = h.index('<main id="main" class="pg pg--services">'); a = h.index('>', a) + 1; b = h.index('</main>', a)
 h = h[:a] + '\n' + MAIN + '\n' + h[b:]
-h = re.sub(r'<link rel="stylesheet" href="/home/css/pages\.css\?v=\d+">', lambda m: m.group(0) + '\n<link rel="stylesheet" href="/home/css/hf.css?v=36">\n<link rel="stylesheet" href="/home/css/about.css?v=3">\n<link rel="stylesheet" href="/home/css/services.css?v=6">', h, count=1)
+h = re.sub(r'<link rel="stylesheet" href="/home/css/pages\.css\?v=\d+">', lambda m: m.group(0) + '\n<link rel="stylesheet" href="/home/css/hf.css?v=36">\n<link rel="stylesheet" href="/home/css/about.css?v=3">\n<link rel="stylesheet" href="/home/css/services.css?v=8">', h, count=1)
 h = re.sub(r'/home/js/home\.js\?v=\d+', '/home/js/home.js?v=84', h)
-h = re.sub(r'(<script src="/home/js/pages\.js\?v=\d+" defer></script>)', r'\1\n<script src="/home/js/bk.js?v=2" defer></script>\n<script src="/home/js/svx.js?v=2" defer></script>', h, count=1)
+h = re.sub(r'(<script src="/home/js/pages\.js\?v=\d+" defer></script>)', r'\1\n<script src="/home/js/bk.js?v=2" defer></script>\n<script src="/home/js/svx.js?v=2" defer></script>\n<script src="/home/js/petx.js?v=1" defer></script>', h, count=1)
 assert 'class="svx"' in h and 'class="rlx"' in h and 'class="bk"' in h and 'tx abt' in h and 'az-foot' in h
 io.open(R + 'services/index.html', 'w', encoding='utf8').write(h)
 print('ok', len(h), 'reels', len(REELS))
