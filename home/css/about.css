@@ -132,3 +132,55 @@
   .avm__stage{height:calc(100svh - 100px);min-height:0}
 }
 .abs__crumb a{display:inline-block;padding:.55rem 0}
+
+/* ---------- our units across Kolhapur ---------- */
+.abu{position:relative;padding:clamp(5rem,9vw,8.5rem) 0 clamp(5rem,9vw,8rem)}
+.abu__head{display:grid;grid-template-columns:1.1fr .9fr;gap:2rem;align-items:end;margin-bottom:clamp(2.6rem,5vw,4.4rem)}
+.az-home .abu__h2{margin:0;font-weight:500;font-size:clamp(2.2rem,4.2vw,4rem);line-height:1;letter-spacing:-.05em;color:var(--hx-ink)}
+.abu__h2 em{font-style:normal;color:var(--hx-green)}
+.abu__sub{margin:0;max-width:30rem;justify-self:end;font-size:clamp(.98rem,1.1vw,1.08rem);line-height:1.6;color:#55625A}
+.abu__track{position:relative}
+.abu__route{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:0}
+.abu__base{fill:none;stroke:rgba(64,108,180,.4);stroke-width:1.6;stroke-dasharray:2 7;stroke-linecap:round}
+.abu__prog{fill:none;stroke:var(--hx-green);stroke-width:2.4;stroke-linecap:round}
+.abu__van{transition:opacity .3s}
+.abu__van circle{fill:#fff;stroke:var(--hx-green);stroke-width:2}
+.abu__van path{fill:#D9473A}
+.abu__list{position:relative;z-index:1;list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(12px,1.4vw,22px)}
+.abu__item:nth-child(even){margin-top:clamp(56px,6vw,96px)}
+.abu__pin{position:relative;display:block;width:18px;height:18px;margin:0 0 18px 22px;border-radius:50%;background:#fff;border:2px solid rgba(64,108,180,.45);transition:border-color .5s,background .5s,transform .5s cubic-bezier(.2,.8,.2,1)}
+.abu__pin::after{content:"";position:absolute;inset:-9px;border-radius:50%;border:1.5px solid var(--hx-green);opacity:0;transform:scale(.6)}
+.abu__item.is-on .abu__pin{background:var(--hx-green);border-color:var(--hx-green);transform:scale(1.1)}
+.abu__item.is-on .abu__pin::after{animation:abuPulse 2.4s ease-out infinite}
+@keyframes abuPulse{0%{opacity:.7;transform:scale(.6)}100%{opacity:0;transform:scale(1.7)}}
+.abu__card{display:flex;flex-direction:column;min-height:100%;box-sizing:border-box;padding:clamp(18px,1.6vw,24px);border-radius:22px;background:rgba(255,255,255,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.9);box-shadow:0 1px 2px rgba(16,40,24,.05),0 26px 54px -36px rgba(16,40,30,.4);opacity:.35;transform:translateY(24px);transition:opacity .8s cubic-bezier(.2,.8,.2,1),transform .9s cubic-bezier(.2,.8,.2,1),box-shadow .6s}
+.abu__item.is-on .abu__card{opacity:1;transform:none}
+.abu__n{font-size:clamp(2.2rem,3vw,3rem);font-weight:500;letter-spacing:-.05em;line-height:1;color:rgba(23,35,27,.16)}
+.abu__item.is-on .abu__n{color:rgba(79,138,63,.32)}
+.abu__card h3{margin:1.1rem 0 .3rem;font-size:clamp(1.05rem,1.2vw,1.2rem);font-weight:500;letter-spacing:-.02em;color:var(--hx-ink)}
+.abu__area{margin:0;font-size:.86rem;color:var(--hx-green);font-weight:500}
+.abu__addr{margin:.7rem 0 0;font-size:.86rem;line-height:1.5;color:#5F6B64}
+.abu__soon{display:inline-flex;align-self:flex-start;margin-top:.8rem;padding:.3rem .65rem;border-radius:99px;background:rgba(64,108,180,.09);color:#3E5F9A;font-size:.72rem;font-weight:600;letter-spacing:.02em}
+.abu__links{display:flex;flex-wrap:wrap;gap:.4rem 1rem;margin-top:auto;padding-top:1.1rem}
+.abu__links a{display:inline-flex;align-items:center;gap:.35rem;padding:.35rem 0;font-size:.84rem;font-weight:500;color:var(--hx-ink);text-decoration:none}
+.abu__links a .az-ic{width:14px;height:14px;color:var(--hx-green)}
+.abu__links a:hover{color:var(--hx-green)}
+.abu__item--main .abu__card{background:linear-gradient(160deg,rgba(255,255,255,.95),rgba(238,247,234,.9))}
+.abu--static .abu__card{opacity:1;transform:none}
+@media (max-width:1100px){
+  .abu__head{grid-template-columns:1fr;gap:1rem}.abu__sub{justify-self:start}
+  .abu__list{grid-template-columns:1fr;gap:18px;max-width:640px}
+  .abu__item:nth-child(even){margin-top:0}
+  .abu__item{display:grid;grid-template-columns:44px 1fr;align-items:start}
+  .abu__pin{margin:22px 0 0 13px}
+  .abu__card{transform:translateX(18px)}
+}
+@media (max-width:480px){.abu__item{grid-template-columns:34px 1fr}.abu__pin{margin-left:8px;width:16px;height:16px}.abu__card{border-radius:18px}}
+@media (max-height:560px) and (min-width:600px) and (orientation:landscape){
+  .abu{padding:3.5rem 0}
+  .abu__list{grid-template-columns:repeat(5,minmax(0,1fr));max-width:none}
+  .abu__item{display:block}.abu__item:nth-child(even){margin-top:40px}.abu__pin{margin:0 0 14px 16px}
+  .abu__card{transform:translateY(16px);padding:14px}.abu__addr{display:none}
+}
+/* the story's haze fades out at the bottom of the pinned scene, so it hands over to the next section without an edge */
+.abs__gl,.abs__veil{-webkit-mask-image:linear-gradient(180deg,#000 0%,#000 74%,transparent 100%);mask-image:linear-gradient(180deg,#000 0%,#000 74%,transparent 100%)}

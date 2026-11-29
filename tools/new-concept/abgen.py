@@ -73,15 +73,33 @@ TEAM = ('<section class="tx abt" id="team"><div class="az-wrap">' + head +
 
 MDX = sec(hfinal, 'mdx')
 WY, HX2, ST, CX, PN = sec(src, 'wy'), sec(src, 'hx2'), sec(src, 'st'), sec(src, 'cx'), sec(src, 'pn')
-MAIN = '\n'.join([STORY, WY, VM, TEAM, MDX, HX2, ST, CX, PN])
+PIN_SVG = '<svg class="az-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>'
+def unit(n, main=False):
+    if main:
+        body = ('<h3>Main centre</h3><p class="abu__area">Shahupuri, Kolhapur</p>'
+                '<p class="abu__addr">766 E Mahalaxmi Arcade, Shahupuri Main Road. Monday to Saturday, 10 am – 2 pm &amp; 4 pm – 7 pm.</p>'
+                '<div class="abu__links"><a href="https://www.google.com/maps/search/?api=1&amp;query=Arogyati+Mahalaxmi+Arcade+Shahupuri+Kolhapur" target="_blank" rel="noopener">' + PIN_SVG + 'Directions</a>'
+                '<a href="tel:+919420294219">' + PHONE + 'Call</a></div>')
+    else:
+        body = ('<h3>Unit ' + n + '</h3><p class="abu__area">Kolhapur</p><span class="abu__soon">Details coming soon</span>'
+                '<div class="abu__links"><a href="tel:+919420294219">' + PHONE + 'Call to know more</a></div>')
+    return ('<li class="abu__item' + (' abu__item--main' if main else '') + '"><i class="abu__pin" aria-hidden="true"></i>'
+            '<article class="abu__card"><span class="abu__n" aria-hidden="true">' + n + '</span>' + body + '</article></li>')
+UNITS = ('<section class="abu" aria-label="Our units in Kolhapur"><div class="az-wrap">'
+  '<div class="abu__head"><h2 class="abu__h2">Five units, <em>across Kolhapur.</em></h2>'
+  '<p class="abu__sub">One team and one standard of care, from our main centre at Shahupuri to the units closer to where you live.</p></div>'
+  '<div class="abu__track"><svg class="abu__route" aria-hidden="true" preserveAspectRatio="none"><path class="abu__base"/><path class="abu__prog"/>'
+  '<g class="abu__van" style="opacity:0"><circle r="11"/><path d="M-1.6-6h3.2v4.4H6v3.2H1.6V6h-3.2V1.6H-6v-3.2h4.4z"/></g></svg>'
+  '<ol class="abu__list">' + unit('01', True) + ''.join(unit(f'0{i}') for i in range(2, 6)) + '</ol></div></div></section>')
+MAIN = '\n'.join([STORY, UNITS, WY, VM, TEAM, MDX, HX2, ST, CX, PN])
 
 h = src
 a = h.index('<main id="main" class="pg pg--about">'); a = h.index('>', a) + 1; b = h.index('</main>', a)
 h = h[:a] + '\n' + MAIN + '\n' + h[b:]
-h = re.sub(r'<link rel="stylesheet" href="/home/css/pages\.css\?v=\d+">', lambda m: m.group(0) + '\n<link rel="stylesheet" href="/home/css/hf.css?v=36">\n<link rel="stylesheet" href="/home/css/about.css?v=6">', h, count=1)
+h = re.sub(r'<link rel="stylesheet" href="/home/css/pages\.css\?v=\d+">', lambda m: m.group(0) + '\n<link rel="stylesheet" href="/home/css/hf.css?v=36">\n<link rel="stylesheet" href="/home/css/about.css?v=9">', h, count=1)
 h = re.sub(r'/home/js/home\.js\?v=\d+', '/home/js/home.js?v=84', h)
-h = re.sub(r'/home/css/home\.css\?v=\d+', '/home/css/home.css?v=142', h)
-h = re.sub(r'(<script src="/home/js/pages\.js\?v=\d+" defer></script>)', r'\1\n<script src="/home/js/mdx.js?v=2" defer></script>\n<script src="/home/js/ab-vm.js?v=3" defer></script>\n<script type="module" src="/home/js/ab-story.js?v=5"></script>', h, count=1)
+h = re.sub(r'/home/css/home\.css\?v=\d+', '/home/css/home.css?v=143', h)
+h = re.sub(r'(<script src="/home/js/pages\.js\?v=\d+" defer></script>)', r'\1\n<script src="/home/js/mdx.js?v=2" defer></script>\n<script src="/home/js/ab-vm.js?v=3" defer></script>\n<script src="/home/js/ab-units.js?v=1" defer></script>\n<script type="module" src="/home/js/ab-story.js?v=5"></script>', h, count=1)
 assert 'ab-story.js' in h and 'about.css' in h and 'class="abs"' in h and 'class="mdx"' in h and 'az-foot' in h
 io.open(R + 'about/index.html', 'w', encoding='utf8').write(h)
 print('ok', len(h), 'team rows', len(rows))
