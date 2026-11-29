@@ -154,7 +154,8 @@ BK = ('<section class="bk" id="contact" aria-label="Book an appointment"><div cl
   '</div></div></section>')
 # timeline: the homepage clinic history as it is (its pinned scroll lives in home.js)
 HX2 = re.search(r'<section class="hx2" id="history">.*?</section>', h, re.S).group(0)
-HP = HP + '\n' + HX2 + '\n' + ST + '\n' + BK
+PET = re.search(r'<section class="petx".*?</section>', io.open(R + 'services/index.html', encoding='utf8').read(), re.S).group(0)
+HP = HP + '\n' + HX2 + '\n' + ST + '\n' + PET + '\n' + BK
 SVC = SVC + '\n' + HP
 MQ = MQ + '\n' + SVC
 HERO = HERO.replace('</section>\n</main>', '</section>\n' + MQ + '\n</main>')
@@ -165,8 +166,8 @@ h = h[:a] + HERO + h[b:]
 h = re.sub(r'<script type="module" src="/home/js/h3gl\.js\?v=\d+"></script>\n?', '', h)
 h = re.sub(r'<script src="/home/js/h3film\.js\?v=\d+" defer></script>\n?', '', h)
 h = re.sub(r'<link rel="stylesheet" href="/home/css/nc\.css\?v=\d+">\n?', '', h)
-h = re.sub(r'<link rel="stylesheet" href="/home/css/h3\.css\?v=\d+">', '<link rel="stylesheet" href="/home/css/hf.css?v=36">', h, count=1)
-h = re.sub(r'(<script src="/home/js/home\.js\?v=\d+" defer></script>)', r'\1\n<script src="/home/js/hf.js?v=15" defer></script>\n<script type="module" src="/home/js/hp3d.js?v=6"></script>\n<script src="/home/js/mdx.js?v=2" defer></script>\n<script src="/home/js/bk.js?v=2" defer></script>', h, count=1)
+h = re.sub(r'<link rel="stylesheet" href="/home/css/h3\.css\?v=\d+">', '<link rel="stylesheet" href="/home/css/hf.css?v=36">\n<link rel="stylesheet" href="/home/css/pet.css?v=2">', h, count=1)
+h = re.sub(r'(<script src="/home/js/home\.js\?v=\d+" defer></script>)', r'\1\n<script src="/home/js/hf.js?v=15" defer></script>\n<script type="module" src="/home/js/hp3d.js?v=6"></script>\n<script src="/home/js/mdx.js?v=2" defer></script>\n<script src="/home/js/bk.js?v=2" defer></script>\n<script src="/home/js/petx.js?v=1" defer></script>', h, count=1)
 h = h.replace('<title>Home 3 · ', '<title>Home Final · ', 1)
 assert 'hf-hero' in h and 'hf.js' in h and 'hf.css' in h and 'h3gl.js' not in h and 'az-foot' in h and 'az-head' in h
 os.makedirs(R + 'home-final', exist_ok=True)

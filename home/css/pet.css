@@ -1,0 +1,45 @@
+/* AROGYATI — pet physiotherapy section (Services and Home) */
+
+.petx{position:relative;padding:clamp(5rem,9vw,8.5rem) 0}
+.petx__grid{display:grid;grid-template-columns:1.08fr .92fr;gap:clamp(2.4rem,5vw,5.5rem);align-items:center}
+.petx__media{position:relative;aspect-ratio:1/1.02}
+.petx__ph{position:absolute;margin:0;overflow:hidden;border-radius:28px;box-shadow:0 2px 4px rgba(16,40,24,.06),0 40px 80px -40px rgba(16,40,30,.5);background:#E3EBE5}
+.petx__ph img{display:block;width:100%;height:100%;object-fit:cover;transform:scale(1.12);will-change:transform}
+.petx__ph--a{left:0;top:0;width:78%;height:72%}
+.petx__ph--b{right:0;bottom:4%;width:50%;height:40%;border:6px solid rgba(255,255,255,.9)}
+.petx__ph--c{left:8%;bottom:0;width:34%;height:24%;border:5px solid rgba(255,255,255,.9);border-radius:22px}
+.petx__tag{position:absolute;z-index:2;left:clamp(14px,2vw,22px);top:clamp(14px,2vw,22px);display:inline-flex;align-items:center;gap:.5rem;padding:.5rem .85rem;border-radius:99px;background:rgba(255,255,255,.88);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);font-size:.8rem;font-weight:500;color:var(--hx-ink)}
+.petx__tag i{width:8px;height:8px;border-radius:50%;background:var(--hx-green);box-shadow:0 0 0 4px rgba(79,138,63,.18)}
+.az-home .petx__h2{margin:0;font-weight:500;font-size:clamp(2.3rem,4.4vw,4.2rem);line-height:1;letter-spacing:-.05em;color:var(--hx-ink)}
+.petx__h2 em{font-style:normal;color:var(--hx-green)}
+.petx__p{margin:1.3rem 0 0;max-width:32rem;font-size:clamp(1rem,1.15vw,1.1rem);line-height:1.65;color:#55625A}
+.petx__list{list-style:none;margin:1.8rem 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:.2rem 1.4rem;max-width:32rem}
+.petx__list li{display:flex;align-items:center;gap:.6rem;padding:.7rem 0;border-bottom:1px solid rgba(23,35,27,.09);font-size:.94rem;color:var(--hx-ink)}
+.petx__list svg{flex:none;width:16px;height:16px;color:var(--hx-green)}
+.petx__time{display:flex;align-items:center;gap:1rem;margin-top:1.8rem;max-width:32rem;padding:1rem 1.2rem;border-radius:20px;background:rgba(255,255,255,.7);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.9)}
+.petx__time svg{flex:none;width:22px;height:22px;color:var(--hx-green)}
+.petx__time b{display:block;font-weight:500;font-size:.98rem;color:var(--hx-ink)}
+.petx__time span{display:block;margin-top:.15rem;font-size:.86rem;color:#5F6B64}
+.petx__cta{display:flex;flex-wrap:wrap;align-items:center;gap:.8rem 1.2rem;margin-top:2rem}
+.petx__btn{position:relative;display:inline-flex;align-items:center;gap:.9rem;padding:.5rem .5rem .5rem 1.5rem;border-radius:99px;background:#17231B;color:#fff;font-weight:500;font-size:1rem;text-decoration:none;overflow:hidden;isolation:isolate;transition:transform .5s cubic-bezier(.2,.8,.2,1),box-shadow .5s}
+.petx__btn::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(100deg,#2E5F28,#4F8A3F 55%,#406CB4);transform:translateX(-101%);transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.petx__btn b{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:var(--hx-green);transition:background .5s,transform .5s cubic-bezier(.2,.8,.2,1)}
+.petx__btn b .az-ic{width:18px;height:18px;color:#fff}
+.petx__btn:hover{transform:translateY(-2px);box-shadow:0 22px 40px -20px rgba(23,50,30,.6)}
+.petx__btn:hover::before{transform:none}
+.petx__btn:hover b{background:#fff;transform:rotate(45deg)}
+.petx__btn:hover b .az-ic{color:var(--hx-green)}
+.petx__wa{display:inline-flex;align-items:center;gap:.5rem;padding:.7rem 0;color:var(--hx-ink);font-weight:500;font-size:.95rem;text-decoration:none;border-bottom:1px solid rgba(23,35,27,.25)}
+.petx__wa:hover{color:var(--hx-green);border-color:var(--hx-green)}
+@media (max-width:960px){
+  .petx__grid{grid-template-columns:1fr}
+  .petx__media{max-width:620px;width:100%;aspect-ratio:1/.9}
+}
+@media (max-width:480px){.petx__list{grid-template-columns:1fr}.petx__ph{border-radius:20px}.petx__ph--b{border-width:4px}.petx__ph--c{border-width:3px}}
+@media (max-height:560px) and (min-width:600px) and (orientation:landscape){
+  .petx{padding:3.5rem 0}.petx__grid{grid-template-columns:1fr 1fr;gap:2rem}.petx__media{aspect-ratio:1/.85}.petx__list{display:none}
+}
+.az-home .petx__btn,.az-home .petx__btn:hover{color:#fff}
+.az-home .petx__p{margin-top:1.4rem}
+/* sitting right above the booking calendar, the two sections share one breath of space instead of two */
+.petx:has(+ .bk){padding-bottom:clamp(1.5rem,3vw,3rem)}
