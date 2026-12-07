@@ -80,7 +80,7 @@ MAIN = '\n'.join([PH, SVX, HV, AP, TEAM, RLX, PET, BK, PN])
 h = src
 a = h.index('<main id="main" class="pg pg--services">'); a = h.index('>', a) + 1; b = h.index('</main>', a)
 h = h[:a] + '\n' + MAIN + '\n' + h[b:]
-h = re.sub(r'<link rel="stylesheet" href="/home/css/pages\.css\?v=\d+">', lambda m: m.group(0) + '\n<link rel="stylesheet" href="/home/css/hf.css?v=36">\n<link rel="stylesheet" href="/home/css/about.css?v=9">\n<link rel="stylesheet" href="/home/css/fdr.css?v=1">\n<link rel="stylesheet" href="/home/css/services.css?v=9">\n<link rel="stylesheet" href="/home/css/pet.css?v=3">', h, count=1)
+h = re.sub(r'<link rel="stylesheet" href="/home/css/pages\.css\?v=\d+">', lambda m: m.group(0) + '\n<link rel="stylesheet" href="/home/css/hf.css?v=37">\n<link rel="stylesheet" href="/home/css/about.css?v=9">\n<link rel="stylesheet" href="/home/css/fdr.css?v=1">\n<link rel="stylesheet" href="/home/css/services.css?v=9">\n<link rel="stylesheet" href="/home/css/pet.css?v=3">', h, count=1)
 h = re.sub(r'/home/js/home\.js\?v=\d+', '/home/js/home.js?v=84', h)
 h = re.sub(r'(<script src="/home/js/pages\.js\?v=\d+" defer></script>)', r'\1\n<script src="/home/js/bk.js?v=2" defer></script>\n<script src="/home/js/svx.js?v=2" defer></script>\n<script src="/home/js/petx.js?v=2" defer></script>\n<script src="/home/js/fdr.js?v=1" defer></script>', h, count=1)
 assert 'class="svx"' in h and 'class="rlx"' in h and 'class="bk"' in h and 'tx abt' in h and 'az-foot' in h
